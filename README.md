@@ -1,16 +1,27 @@
 # Abhishek & Riddhi — Winter City 2027
 
-A mobile-friendly browser game prototype featuring a festive winter city, third-person exploration, a companion character, collectible stars, a friendship room, and a personalised New Year fireworks celebration.
+A festive, third-person browser-game prototype for desktop and mobile. Explore a snowy night city, follow Riddhi, collect 20 glowing stars, visit three named city spots, enter the Friendship Room, and launch a personalised virtual New Year celebration.
+
+## Play online
+After the Deploy to GitHub Pages workflow succeeds, open:
+
+https://firojraza862.github.io/abhishek-riddhi-adventure/
+
+The first deployment may take a few minutes. If the workflow fails, open the Actions tab in this repository to see the failed step.
 
 ## Play locally
-Open `index.html` in a modern browser with internet access. Three.js is loaded from jsDelivr.
+Open index.html in a modern browser with internet access. Three.js is loaded from jsDelivr, so an internet connection is required.
 
 ## Controls
-- Desktop: WASD or arrow keys to move; Space to jump; E near the Friendship Room.
-- Mobile: use the on-screen joystick and action buttons.
-- Tap **New Year Celebration** for virtual fireworks, personalised effects and the countdown.
+- Desktop: WASD or arrow keys to move; Shift to run; Space to jump; E near a marked location; P to pause.
+- Mobile: use the virtual joystick and the on-screen action buttons.
+- Use TALK to speak with Riddhi, ROOM to open the Friendship Room, and PHOTO MODE to save a city screenshot.
+- Use NEW YEAR CELEBRATION for user-triggered virtual crackers, fireworks and a countdown. Sound/music is not autoplayed.
 
-## Notes
-- The friendship room and finale embed the photo gallery from the original `abhishek-new-year` website. That original repository has not been modified.
-- Music is not autoplayed.
-- Fireworks are visual game effects only.
+## Progress and photos
+- Collected stars and mission flags are saved in this browser on this device.
+- The Friendship Room and celebration photo montage embed the gallery on the original site: https://firojraza862.github.io/abhishek-new-year/#gallery
+- The original repository is only embedded for its photo gallery; it is not modified by this project.
+
+## Current scope
+This is a compact 3D city prototype, not a full GTA-scale open-world game. Named buildings currently open story/location panels rather than full walkable indoor 3D levels. Browser/device testing is still required after deployment.
