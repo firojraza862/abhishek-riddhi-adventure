@@ -1,0 +1,65 @@
+name: Validate and deploy Abhishek & Riddhi Adventure
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate game HTML and JavaScript
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate IDs: ' + [...new Set(duplicates)].join(', '));
+          for (const id of ['game','play','missionTasks','miniMap','roomPanel','locationPanel','celebration','photoCapture']) {
+            if (!ids.includes(id)) throw new Error('Missing required element #' + id);
+          }
+          const module = html.match(/<script type="module">([\s\S]*?)<\/script>/);
+          if (!module) throw new Error('Three.js module script is missing');
+          const js = module[1].replace(/^import\s+\*\s+as\s+THREE\s+from\s+['"][^'"]+['"];\s*/m, '');
+          fs.writeFileSync('/tmp/game-check.mjs', js);
+          if (!html.includes('three.module.js')) throw new Error('Three.js CDN import is missing');
+          console.log('HTML IDs and Three.js module checks passed.');
+          NODE
+          node --check /tmp/game-check.mjs
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
