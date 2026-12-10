@@ -20,8 +20,12 @@ Open index.html in a modern browser with internet access. Three.js is loaded fro
 
 ## Progress and photos
 - Collected stars and mission flags are saved in this browser on this device.
-- The Friendship Room and celebration photo montage embed the gallery on the original site: https://firojraza862.github.io/abhishek-new-year/#gallery
-- The original repository is only embedded for its photo gallery; it is not modified by this project.
+- Four original friendship photographs have been copied into `assets/photos/` in this repository and are displayed locally in the Friendship Room and New Year finale.
+- The original `abhishek-new-year` repository and website are not modified.
 
 ## Current scope
 This is a compact 3D city prototype, not a full GTA-scale open-world game. Named buildings currently open story/location panels rather than full walkable indoor 3D levels. Browser/device testing is still required after deployment.
+
+
+## Photo assets
+The four JPEG photographs were copied from the existing original New Year website into this repository. The new game loads these local files and does not depend on an iframe to the original site.
